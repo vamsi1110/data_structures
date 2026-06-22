@@ -65,4 +65,5 @@ void main(){
     first=insertmid(first,50);
     display(first);
     printf("\n");
+    printf("\n");
 }

@@ -28,6 +28,22 @@ struct node*inesrtrare(struct node*front,int val){
 	}
 	return front;
 }
+struct node*insertmid(struct node*front,int val){
+if(front && front->next){
+	struct node*t1,*t2,*temp=(struct node*)malloc(sizeof(struct node));
+	temp->data=val;
+	t1=front;
+	t2=front->next;
+	while(t2 && t2->next && t2->next->next){
+		t1=t1->next;
+		t2=t2->next->next;
+	}
+	t2=t1->next;
+	t1->next=temp;
+	temp->next=t2;
+}
+return front;
+}
 struct node*display(struct node*front){
     struct node*t1=front;
     while(t1!=NULL){
@@ -44,6 +60,9 @@ void main(){
     display(first);
     printf("\n");
     first=inesrtrare(first,40);
+    display(first);
+    printf("\n");
+    first=insertmid(first,50);
     display(first);
     printf("\n");
 }
